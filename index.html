@@ -98,6 +98,19 @@
             overflow-x: hidden;
         }
 
+        .no-children-highlight {
+            text-transform: uppercase;
+            display: inline-block;
+            margin-top: 4px;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(184, 92, 114, 0.14), rgba(197, 155, 109, 0.22));
+            border: 1px solid rgba(197, 155, 109, 0.55);
+            color: #7d3245;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
         /* =========================================================
            BOUTON DE LANGUE BILINGUE FIXE EN HAUT
            ========================================================= */
@@ -507,6 +520,20 @@
             text-align: center;
         }
 
+        .no-children-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6b2939;
+        }
+
+        .no-children-icon {
+            width: 34px;
+            height: 34px;
+            color: #8a384c;
+        }
+
         .scroll-reveal {
             opacity: 0;
             transform: translateY(26px);
@@ -598,7 +625,7 @@
                     </div>
 
                     <p id="txt-invitation-phrase" class="font-serifFr italic text-[15px] sm:text-[16.5px] leading-[1.55] text-roseAntique-900 mt-1 px-1">
-                        « C’est avec une immense joie et beaucoup d’émotion que les familles <strong>Geurramou</strong> et <strong>Sansal</strong> vous convient à célébrer notre union et à partager ensemble le plus beau jour de notre vie. »
+                        « C’est avec une immense joie et beaucoup d’émotion que les familles <strong>Guerramou</strong> et <strong>Sansal</strong> vous convient à célébrer notre union et à partager ensemble le plus beau jour de notre vie. »
                     </p>
 
                     <div class="mt-4 text-roseAntique-600/80 animate-bounce">
@@ -705,9 +732,26 @@
                 </div>
             </section>
 
-            <!-- SECTION 4 : MESSAGE DE BIENVENUE FINAL -->
-            <footer class="welcome-footer-section scroll-reveal">
-                <div class="luxury-card bg-white/90">
+            <!-- SECTION 4 : BADGE INDÉPENDANT & MESSAGE FINAL DE BIENVENUE -->
+            <footer class="welcome-footer-section space-y-5">
+                <div class="luxury-card bg-white/90 text-center scroll-reveal">
+                    <div class="no-children-badge">
+                        <svg class="no-children-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <ellipse cx="14" cy="13" rx="6.5" ry="8.5" />
+                            <path d="M14 21.5V34c0 3 2.5 5.5 5.5 5.5H24" />
+                            <circle cx="29" cy="22" r="4.5" />
+                            <rect x="24" y="29" width="10" height="11" rx="2" />
+                            <path d="M26 40v12a3 3 0 0 0 6 0V40" />
+                            <circle cx="46" cy="46" r="11.5" />
+                            <path d="M42.5 42.5l7 7M49.5 42.5l-7 7" />
+                        </svg>
+                        <p id="txt-no-children" class="font-serifFr text-sm sm:text-base leading-relaxed">
+                            Pour profiter ensemble, notre réception se déroulera <span class="no-children-highlight">SANS LA PRESENCE DES ENFANTS</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="luxury-card bg-white/90 scroll-reveal">
                     <div class="ornament-divider">
                         <i class="fa-solid fa-heart text-roseAntique-500 text-xs"></i>
                     </div>
@@ -745,7 +789,7 @@
                 heroSubtitle: "Invitation au Mariage",
                 coupleNamesHtml: 'Nabil <span class="text-champagne-gold text-4xl">&amp;</span> Meriem',
                 coupleClass: "couple-names-fr",
-                invitationPhraseHtml: "« C’est avec une immense joie et beaucoup d’émotion que les familles <strong>Geurramou</strong> et <strong>Sansal</strong> vous convient à célébrer notre union et à partager ensemble le plus beau jour de notre vie. »",
+                invitationPhraseHtml: "« C’est avec une immense joie et beaucoup d’émotion que les familles <strong>Guerramou</strong> et <strong>Sansal</strong> vous convient à célébrer notre union et à partager ensemble le plus beau jour de notre vie. »",
                 scrollHint: "Découvrir les détails",
                 calBadge: "Réservez la date",
                 calHeading: "Le Jour J",
@@ -763,6 +807,7 @@
                 venueName: "Salle de dîner « El Hanaa »",
                 venueAddress: WEDDING_CONFIG.venueAddressFr,
                 mapsBtn: "Voir sur Google Maps",
+                noChildren: 'Pour profiter ensemble, notre réception se déroulera <span class="no-children-highlight">SANS LA PRESENCE DES ENFANTS</span>',
                 welcomeTitle: "Soyez les bienvenus",
                 welcomeSub: "Votre présence illuminera cette soirée et gravera ce moment à jamais dans nos cœurs.",
                 footerSign: "Nabil & Meriem • 30.12.2026"
@@ -791,6 +836,7 @@
                 venueName: "قاعة العشاء « الهناء »",
                 venueAddress: WEDDING_CONFIG.venueAddressAr,
                 mapsBtn: "الموقع على خرائط غوغل",
+                noChildren: 'لنستمتع معاً بأجواء الأمسية، ستُقام حفلتنا <span class="no-children-highlight">بدون اصطحاب الأطفال</span>',
                 welcomeTitle: "مرحباً بكم",
                 welcomeSub: "تشرفوننا بحضوركم الكريم وتكتمل فرحتنا بوجودكم معنا في هذه الليلة المباركة.",
                 footerSign: "نبيل و مريم • 30.12.2026"
@@ -837,6 +883,7 @@
 
         function setLanguage(lang) {
             currentLang = lang;
+            
             const t = TRANSLATIONS[lang];
 
             document.documentElement.lang = lang;
@@ -872,15 +919,18 @@
             document.getElementById("txt-venue-address").textContent = t.venueAddress;
             document.getElementById("txt-maps-btn").textContent = t.mapsBtn;
 
+            document.getElementById("txt-no-children").textContent = t.noChildren;
             document.getElementById("txt-welcome-title").textContent = t.welcomeTitle;
             document.getElementById("txt-welcome-sub").textContent = t.welcomeSub;
             document.getElementById("txt-footer-sign").textContent = t.footerSign;
+            document.getElementById("txt-no-children").innerHTML = t.noChildren;
 
             const isAr = lang === "ar";
             document.getElementById("txt-invitation-phrase").style.fontFamily = isAr ? "'Amiri', serif" : "'Cormorant Garamond', serif";
             document.getElementById("txt-invitation-phrase").style.fontStyle = isAr ? "normal" : "italic";
             document.getElementById("txt-invitation-phrase").style.fontSize = isAr ? "1.12rem" : "0.98rem";
 
+            document.getElementById("txt-no-children").style.fontFamily = isAr ? "'Amiri', serif" : "'Cormorant Garamond', serif";
             document.getElementById("txt-welcome-title").style.fontFamily = isAr ? "'Aref Ruqaa', serif" : "'Great Vibes', cursive";
             document.getElementById("txt-cal-heading").style.fontFamily = isAr ? "'Aref Ruqaa', serif" : "'Great Vibes', cursive";
             document.getElementById("txt-cd-title").style.fontFamily = isAr ? "'Aref Ruqaa', serif" : "'Great Vibes', cursive";
