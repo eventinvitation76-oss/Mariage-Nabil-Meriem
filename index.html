@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <!-- Icônes Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -273,7 +273,7 @@
         .hero-frame-section {
             position: relative;
             width: 100%;
-            min-height: 95vh;
+            min-height: 100vh;
             background-color: #f8e5e8;
             background-image: url('cadre rose1_2.jpg'), url('cadre rose1.jpg');
             background-size: 100% 100%;
@@ -350,7 +350,7 @@
         .oval-calendar-wrapper {
             position: relative;
             width: 100%;
-            min-width: 480px;
+            max-width: 480px;
             min-height: 650px;
             background-image: url('calendrier rose.jpg');
             background-size: 100% 100%;
@@ -439,6 +439,18 @@
             background: linear-gradient(180deg, #faecee 0%, #fdf7f8 100%);
         }
 
+        .quran-verse {
+            font-family: 'Amiri', serif;
+            font-size: 1.15rem;
+            line-height: 1.9;
+            direction: rtl;
+            text-align: center;
+            color: var(--burgundy-dark);
+            max-width: 92%;
+            margin: 0 auto 12px auto;
+            text-shadow: 0 1px 4px rgba(255, 255, 255, 0.75);
+        }
+
         .luxury-card {
             background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(8px);
@@ -523,7 +535,7 @@
 
     <script>
         const WEDDING_CONFIG = {
-            targetDateISO: "2026-12-30T18:00:00",
+            targetDateISO: "2026-12-30T16:00:00",
             googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Salle+de+Diner+El+Hanaa+Rte+de+Sebala+Draria",
             venueAddressFr: "Salle de Dîner El Hanaa, Rte de Sebala, Draria",
             venueAddressAr: "قاعة الهناء، طريق السبالة، الدرارية"
@@ -573,8 +585,11 @@
                     </p>
 
                     <div class="my-2">
+                        <p class="quran-verse animated-item fade-in-up">
+                            "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً"
+                        </p>
                         <h1 id="txt-couple-names" class="couple-names-fr">
-                            Meriem <span class="text-champagne-gold text-4xl">&amp;</span> Nabil
+                            Nabil <span class="text-champagne-gold text-4xl">&amp;</span> Meriem
                         </h1>
                     </div>
 
@@ -583,7 +598,7 @@
                     </div>
 
                     <p id="txt-invitation-phrase" class="font-serifFr italic text-[15px] sm:text-[16.5px] leading-[1.55] text-roseAntique-900 mt-1 px-1">
-                        « C’est avec une immense joie et beaucoup d’émotion que nos familles vous convient à célébrer notre union et à partager ensemble le plus beau jour de notre vie. »
+                        « C’est avec une immense joie et beaucoup d’émotion que les familles <strong>Geurramou</strong> et <strong>Sansal</strong> vous convient à célébrer notre union et à partager ensemble le plus beau jour de notre vie. »
                     </p>
 
                     <div class="mt-4 text-roseAntique-600/80 animate-bounce">
@@ -618,7 +633,7 @@
                             Mercredi 30 Décembre 2026
                         </p>
                         <p id="txt-time-full" class="font-sansFr text-[10.5px] sm:text-xs font-semibold text-roseAntique-600 mt-0.5">
-                            <i class="fa-regular fa-clock mr-1"></i> À partir de 18h00
+                            <i class="fa-regular fa-clock mr-1"></i> À partir de 16h00
                         </p>
                     </div>
                 </div>
@@ -710,7 +725,7 @@
                     </div>
 
                     <p id="txt-footer-sign" class="font-displayFr text-xs tracking-[0.22em] uppercase text-roseAntique-700 font-semibold mt-2">
-                        Meriem &amp; Nabil • 30.12.2026
+                        Nabil &amp; Meriem • 30.12.2026
                     </p>
                 </div>
             </footer>
@@ -724,16 +739,16 @@
                 dir: "ltr",
                 openPrompt: "Cliquez pour ouvrir l'invitation",
                 heroSubtitle: "Invitation au Mariage",
-                coupleNamesHtml: 'Meriem <span class="text-champagne-gold text-4xl">&amp;</span> Nabil',
+                coupleNamesHtml: 'Nabil <span class="text-champagne-gold text-4xl">&amp;</span> Meriem',
                 coupleClass: "couple-names-fr",
-                invitationPhrase: "« C’est avec une immense joie et beaucoup d’émotion que nos familles vous convient à célébrer notre union et à partager ensemble le plus beau jour de notre vie. »",
+                invitationPhraseHtml: "« C’est avec une immense joie et beaucoup d’émotion que les familles <strong>Geurramou</strong> et <strong>Sansal</strong> vous convient à célébrer notre union et à partager ensemble le plus beau jour de notre vie. »",
                 scrollHint: "Découvrir les détails",
                 calBadge: "Réservez la date",
                 calHeading: "Le Jour J",
                 monthYear: "Décembre 2026",
                 weekdays: ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"],
                 dateFull: "Mercredi 30 Décembre 2026",
-                timeFullHtml: '<i class="fa-regular fa-clock mr-1"></i> À partir de 18h00',
+                timeFullHtml: '<i class="fa-regular fa-clock mr-1"></i> À partir de 16h00',
                 cdSubtitle: "Compte à rebours",
                 cdTitle: "Avant le grand oui...",
                 days: "Jours",
@@ -746,22 +761,22 @@
                 mapsBtn: "Voir sur Google Maps",
                 welcomeTitle: "Soyez les bienvenus",
                 welcomeSub: "Votre présence illuminera cette soirée et gravera ce moment à jamais dans nos cœurs.",
-                footerSign: "Meriem & Nabil • 30.12.2026"
+                footerSign: "Nabil & Meriem • 30.12.2026"
             },
             ar: {
                 dir: "rtl",
                 openPrompt: "انقر لفتح بطاقة الدعوة",
                 heroSubtitle: "دعوة زفاف",
-                coupleNamesHtml: 'مريم <span class="text-champagne-gold text-3xl">و</span> نبيل',
+                coupleNamesHtml: 'نبيل <span class="text-champagne-gold text-3xl">و</span> مريم',
                 coupleClass: "couple-names-ar",
-                invitationPhrase: "« بكل فرح وسرور تتشرف عائلتانا بدعوتكم لحضور حفل زفافنا ومشاركتنا أجمل لحظات العمر، فحضوركم يزيد فرحتنا بهجةً وسروراً. »",
+                invitationPhraseHtml: "« بكل فرح وسرور تتشرف عائلتا <strong>قرامو</strong> و<strong>صنصال</strong> بدعوتكم لحضور حفل زفافنا ومشاركتنا أجمل لحظات العمر، فحضوركم يزيد فرحتنا بهجةً وسروراً. »",
                 scrollHint: "اكتشفوا تفاصيل الحفل",
                 calBadge: "احفظوا التاريخ",
                 calHeading: "موعد الفرح",
                 monthYear: "ديسمبر 2026",
                 weekdays: ["إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت", "أحد"],
                 dateFull: "الأربعاء 30 ديسمبر 2026",
-                timeFullHtml: '<i class="fa-regular fa-clock ml-1"></i> ابتداءً من الساعة 18:00 مساءً',
+                timeFullHtml: '<i class="fa-regular fa-clock ml-1"></i> ابتداءً من الساعة 16:00 مساءً',
                 cdSubtitle: "العد التنازلي",
                 cdTitle: "لليلة العمر...",
                 days: "أيام",
@@ -774,7 +789,7 @@
                 mapsBtn: "الموقع على خرائط غوغل",
                 welcomeTitle: "مرحباً بكم",
                 welcomeSub: "تشرفوننا بحضوركم الكريم وتكتمل فرحتنا بوجودكم معنا في هذه الليلة المباركة.",
-                footerSign: "مريم و نبيل • 30.12.2026"
+                footerSign: "نبيل و مريم • 30.12.2026"
             }
         };
 
@@ -807,7 +822,7 @@
                 if (d === weddingDayNumber) {
                     cell.className = "cal-day wedding-day";
                     cell.innerHTML = `${d}<span class="wedding-heart-badge"><i class="fa-solid fa-heart"></i></span>`;
-                    cell.title = lang === "ar" ? "زفاف مريم ونبيل - 30 ديسمبر" : "Mariage Meriem & Nabil - 30 Décembre";
+                    cell.title = lang === "ar" ? "زفاف نبيل و مريم - 30 ديسمبر" : "Mariage Nabil & Meriem - 30 Décembre";
                 } else {
                     cell.className = "cal-day";
                     cell.textContent = d;
@@ -833,7 +848,7 @@
             namesEl.innerHTML = t.coupleNamesHtml;
             namesEl.className = t.coupleClass;
 
-            document.getElementById("txt-invitation-phrase").textContent = t.invitationPhrase;
+            document.getElementById("txt-invitation-phrase").innerHTML = t.invitationPhraseHtml;
             document.getElementById("txt-scroll-hint").textContent = t.scrollHint;
             document.getElementById("txt-cal-badge").textContent = t.calBadge;
             document.getElementById("txt-cal-heading").textContent = t.calHeading;
