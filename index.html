@@ -340,40 +340,39 @@
            SECTION 2 : CALENDRIER DANS LE MÉDAILLON (ÉLARGI MOBILE)
            ========================================================= */
         .calendar-section {
-    padding: 2rem 0.6rem 1.5rem 0.6rem;
-    background: linear-gradient(180deg, #fdf6f7 0%, #faecee 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
+            padding: 2rem 0.6rem 1.5rem 0.6rem;
+            background: linear-gradient(180deg, #fdf6f7 0%, #faecee 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-.oval-calendar-wrapper {
-    position: relative;
-    width: 100%;
-    min-width: 480px;          /* Cadre large */
-    min-height: 650px;         /* Hauteur suffisante pour contenir tous les éléments */
-    background-image: url('calendrier rose.jpg');
-    background-size: 100% 100%; /* S'adapte à la largeur et la hauteur du cadre */
-    background-position: center;
-    background-repeat: no-repeat;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    /* Marges intérieures calibrées pour garder tous les éléments dedans */
-    padding: 3.5rem 2rem 3.2rem 2rem;
-    text-align: center;
-    filter: drop-shadow(0 15px 30px rgba(107, 41, 57, 0.16));
-}
+        .oval-calendar-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            min-height: 650px;
+            background-image: url('calendrier rose.jpg');
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3.5rem 2rem 3.2rem 2rem;
+            text-align: center;
+            filter: drop-shadow(0 15px 30px rgba(107, 41, 57, 0.16));
+        }
 
-.cal-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 2px;
-    width: 100%;
-    max-width: 230px;
-    margin: 0 auto;
-}
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            width: 100%;
+            max-width: 230px;
+            margin: 0 auto;
+        }
 
         .cal-weekday {
             font-size: 0.56rem;
@@ -473,6 +472,9 @@
             border: 1.5px solid #e5c394;
             box-shadow: 0 8px 22px rgba(156, 67, 89, 0.32);
             transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            z-index: 10;
         }
 
         .btn-maps-rose:hover {
@@ -522,9 +524,9 @@
     <script>
         const WEDDING_CONFIG = {
             targetDateISO: "2026-12-30T18:00:00",
-            googleMapsUrl: "https://maps.app.goo.gl/1nNJpobmCBdtVpmw8",
-            venueAddressFr: "Salle de diner El Hanaa, Alger, Draria",
-            venueAddressAr: "قاعة الحفلات الهناء، الجزائر، درارية"
+            googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Salle+de+Diner+El+Hanaa+Rte+de+Sebala+Draria",
+            venueAddressFr: "Salle de Dîner El Hanaa, Rte de Sebala, Draria",
+            venueAddressAr: "قاعة الهناء، طريق السبالة، الدرارية"
         };
     </script>
 
@@ -668,7 +670,7 @@
                         Salle de dîner « El Hanaa »
                     </h2>
                     <p id="txt-venue-address" class="font-sansFr text-xs sm:text-sm text-roseAntique-700/85 mt-1.5">
-                        Salle des Fêtes El Hanaa, Alger, Draria
+                        Salle de Dîner El Hanaa, Rte de Sebala, Draria
                     </p>
 
                     <div class="ornament-divider my-3">
@@ -739,7 +741,7 @@
                 minutes: "Min",
                 seconds: "Sec",
                 venueLabel: "Lieu de Réception",
-                venueName: "Salle des Fêtes « El Hanaa »",
+                venueName: "Salle de dîner « El Hanaa »",
                 venueAddress: WEDDING_CONFIG.venueAddressFr,
                 mapsBtn: "Voir sur Google Maps",
                 welcomeTitle: "Soyez les bienvenus",
@@ -767,7 +769,7 @@
                 minutes: "دقائق",
                 seconds: "ثواني",
                 venueLabel: "مكان الحفل",
-                venueName: "قاعة الحفلات « الهناء »",
+                venueName: "قاعة العشاء « الهناء »",
                 venueAddress: WEDDING_CONFIG.venueAddressAr,
                 mapsBtn: "الموقع على خرائط غوغل",
                 welcomeTitle: "مرحباً بكم",
@@ -869,7 +871,16 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
-            document.getElementById("btn-google-maps").href = WEDDING_CONFIG.googleMapsUrl;
+            const mapsBtn = document.getElementById("btn-google-maps");
+            if (mapsBtn && typeof WEDDING_CONFIG !== "undefined" && WEDDING_CONFIG.googleMapsUrl) {
+                mapsBtn.href = WEDDING_CONFIG.googleMapsUrl;
+                mapsBtn.addEventListener("click", (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    window.open(WEDDING_CONFIG.googleMapsUrl, "_blank", "noopener,noreferrer");
+                });
+            }
+
             setLanguage("fr");
 
             const envelopeOverlay = document.getElementById("envelope-overlay");
@@ -1001,4 +1012,3 @@
     </script>
 </body>
 </html>
-
