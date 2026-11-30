@@ -171,6 +171,13 @@
                         transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
+        @media (max-width: 480px) {
+            #envelope-overlay {
+                background-size: contain;
+                background-color: #f7ebed;
+            }
+        }
+
         #envelope-overlay::before {
             content: '';
             position: absolute;
@@ -207,15 +214,15 @@
         }
 
         .seal-pulse-ring {
-            width: 60px;             /* Largeur réduite (au lieu de 82px) */
-            height: 72px;            /* Hauteur réduite (au lieu de 98px) */
+            width: 58px;
+            height: 70px;
             border-radius: 50%;
             border: 2px solid rgba(255, 255, 255, 0.92);
             box-shadow: 0 0 18px rgba(212, 132, 150, 0.85), inset 0 0 12px rgba(255, 255, 255, 0.5);
             animation: sealPulse 2.1s infinite ease-in-out;
             pointer-events: none;
-            margin-bottom: 122px;     /* Augmente l'espace en dessous pour la faire monter (au lieu de 18px) */
-            margin-left: 6px;
+            margin-bottom: 118px;
+            margin-left: 0;
         }
 
         @keyframes sealPulse {
@@ -224,7 +231,7 @@
         }
 
         .open-prompt-pill {
-            padding: 12px 26px;
+            padding: 11px 24px;
             border-radius: 9999px;
             background: linear-gradient(135deg, rgba(255, 252, 252, 0.96) 0%, rgba(250, 232, 236, 0.96) 100%);
             border: 1.5px solid #c59b6d;
@@ -330,45 +337,46 @@
         }
 
         /* =========================================================
-           SECTION 2 : CALENDRIER DANS LE MÉDAILLON
+           SECTION 2 : CALENDRIER DANS LE MÉDAILLON (ÉLARGI MOBILE)
            ========================================================= */
         .calendar-section {
-            padding: 2.2rem 1rem 1.5rem 1rem;
-            background: linear-gradient(180deg, #fdf6f7 0%, #faecee 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+    padding: 2rem 0.6rem 1.5rem 0.6rem;
+    background: linear-gradient(180deg, #fdf6f7 0%, #faecee 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
-        .oval-calendar-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 550px;
-            aspect-ratio: 3 / 4.15;
-            background-image: url('calendrier rose.jpg');
-            background-size: contain;
-            background-position: center;
-            background-repeat: no-repeat;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 22% 18% 20% 18%;
-            text-align: center;
-            filter: drop-shadow(0 15px 30px rgba(107, 41, 57, 0.16));
-        }
+.oval-calendar-wrapper {
+    position: relative;
+    width: 100%;
+    min-width: 560px;          /* Cadre large */
+    min-height: 650px;         /* Hauteur suffisante pour contenir tous les éléments */
+    background-image: url('calendrier rose.jpg');
+    background-size: 100% 100%; /* S'adapte à la largeur et la hauteur du cadre */
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* Marges intérieures calibrées pour garder tous les éléments dedans */
+    padding: 4.5rem 2.2rem 4rem 2.2rem;
+    text-align: center;
+    filter: drop-shadow(0 15px 30px rgba(107, 41, 57, 0.16));
+}
 
-        .cal-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 3px;
-            width: 100%;
-            max-width: 245px;
-            margin: 0 auto;
-        }
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    width: 100%;
+    max-width: 290px;
+    margin: 0 auto;
+}
 
         .cal-weekday {
-            font-size: 0.64rem;
+            font-size: 0.68rem;
             font-weight: 700;
             color: #7d3245;
             padding-bottom: 3px;
@@ -379,7 +387,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.76rem;
+            font-size: 0.8rem;
             font-weight: 600;
             color: #5e2433;
             position: relative;
@@ -603,7 +611,7 @@
 
                     <div id="calendar-grid" class="cal-grid" aria-label="Calendrier de Décembre 2026"></div>
 
-                    <div class="mt-2 pt-1.5 border-t border-champagne-gold/50 w-full max-w-[200px]">
+                    <div class="mt-2 pt-1.5 border-t border-champagne-gold/50 w-full max-w-[215px]">
                         <p id="txt-date-full" class="font-serifFr font-bold text-xs sm:text-sm text-roseAntique-800">
                             Mercredi 30 Décembre 2026
                         </p>
@@ -993,3 +1001,4 @@
     </script>
 </body>
 </html>
+
